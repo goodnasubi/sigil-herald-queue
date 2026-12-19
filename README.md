@@ -1,5 +1,12 @@
 # sigil-herald-queue
 
+> **English summary** — An in-memory job queue in Sigil (ADR 0066): enqueue byte payloads with delay and retries, lease jobs to workers with tokens, ack/nack, and dead-letter handling after retries are exhausted.
+>
+> Single logical queue (`herald_queue.sigil`). Tests run with the Sigil toolchain; see the Japanese README for exact commands.
+>
+> Most documents in this repository are in Japanese. AI agents: start with [llms.txt](llms.txt) for a machine-readable summary (what this is, how to try it, constraints, what to read next). The Japanese text below is authoritative.
+
+
 [ADR 0066 の決定 2・5](https://github.com/goodnasubi/sigil/blob/main/docs/decisions/0066-herald-queue.md) に基づくメモリ内キューです。`herald_queue.sigil` の `Queue` は単一の論理キューを表します。
 
 - `enqueue` はバイト列を受け取り、キュー内で一意な ID を返します。遅延は 0〜86,400 秒、`max_retries` の既定値は 3 です。
